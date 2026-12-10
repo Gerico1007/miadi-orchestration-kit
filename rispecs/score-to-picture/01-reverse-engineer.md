@@ -95,8 +95,8 @@ timeline.
 
 **C5.** No mention of MusicXML in Episode 120, in jgwill/Miadi `foundations/`, `rispecs/` or `packages/`
 (one comment in `ava8-measure/src/midi.ts`), in this kit, in jgwill/medicine-wheel or in jgwill/smcraft. The
-Miadi Review service could not be searched from this account (`MIADI_REVIEW_TOKEN` unset): a review on
-MusicXML, if one exists, was not read (H5 in `SPEC.md`).
+Miadi Review service, searched later the same day with a review token, holds no review on MusicXML,
+MuseScore or music21 (H5 in `SPEC.md`, settled).
 
 ## What the observations say together
 
