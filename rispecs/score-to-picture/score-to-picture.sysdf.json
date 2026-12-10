@@ -1,0 +1,46 @@
+{
+  "settings": {
+    "namespace": "miadi.kit",
+    "name": "ScoreToPicture",
+    "description": "The MusicXML layer of the Episode 120 film editor: score to picture through a cue sheet measured from the heard render, picture to score through hit points in a MusicXML display copy, a hand edit in MuseScore back to the ABC. Spec: SPEC.md.",
+    "notes": "Drawn by the A4 seat A4-orpheus-fork1-2612101301 (Nyro, iel) on 2026-12-10 from the Studio Berceuse material on eury, at Guillaume's request. Proposed, not decided. Held: H1 cue id (Jerry, Guillaume), H2 where the writer lives (Jerry, Guillaume), H3 harmony playback from MusicXML (music seat), H4 Ardour Locations (Guillaume, P3), H5 Guillaume's earlier research in a review (Guillaume)."
+  },
+  "members": [
+    {
+      "path": "score-to-picture.erdf.json"
+    },
+    {
+      "path": "cue-sheet.smdf.json"
+    },
+    {
+      "path": "a-breath-after-nyro.sqdf.json"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Jerry",
+      "kind": "person",
+      "description": "Gérico, directs the film and the music by voice"
+    },
+    {
+      "name": "FilmSeat",
+      "kind": "agent",
+      "description": "the film room's seat, Nyro (A4) on 2026-12-10, with miadi-film"
+    },
+    {
+      "name": "MusicSeat",
+      "kind": "agent",
+      "description": "the music desk's seat, JamAI (A1), with jamai-core and miadi-music"
+    },
+    {
+      "name": "Kdenlive",
+      "kind": "service",
+      "description": "the editor, its projects written as new files while it is closed"
+    },
+    {
+      "name": "MuseScore",
+      "kind": "service",
+      "description": "shows the score and takes a person's hand edits; never the source of the sound"
+    }
+  ]
+}

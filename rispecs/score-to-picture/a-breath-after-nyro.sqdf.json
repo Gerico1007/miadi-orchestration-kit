@@ -1,0 +1,124 @@
+{
+  "settings": {
+    "namespace": "miadi.kit",
+    "name": "ABreathAfterNyro",
+    "description": "The Creative Advancement Scenario of SPEC.md: a guide moved on the picture reaches the score as a hit point, the music seat renders r03, its cue sheet is measured, checked and placed on a new project that opens for Jerry."
+  },
+  "participants": [
+    {
+      "name": "Jerry",
+      "actor": "Jerry"
+    },
+    {
+      "name": "FilmSeat",
+      "actor": "FilmSeat",
+      "description": "Nyro (A4)",
+      "holds": [
+        "EditProject",
+        "Placement",
+        "Guide"
+      ]
+    },
+    {
+      "name": "Kdenlive",
+      "actor": "Kdenlive"
+    },
+    {
+      "name": "MusicSeat",
+      "actor": "MusicSeat",
+      "description": "JamAI (A1)",
+      "holds": [
+        "ScoreSource",
+        "Render",
+        "CueSheet"
+      ]
+    },
+    {
+      "name": "MuseScore",
+      "actor": "MuseScore",
+      "holds": [
+        "ScoreExchange"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "from": "Jerry",
+      "to": "FilmSeat",
+      "label": "more breath after Nyro's voice, before the guitar cadence"
+    },
+    {
+      "from": "FilmSeat",
+      "to": "Kdenlive",
+      "label": "a new variant of the project, the JamAI guide one bar later",
+      "carries": "Guide"
+    },
+    {
+      "from": "FilmSeat",
+      "to": "MusicSeat",
+      "label": "the hit point at bar 21, beat 1, and presentations.hits.musicxml",
+      "carries": "HitPoint"
+    },
+    {
+      "from": "MusicSeat",
+      "to": "MuseScore",
+      "label": "opens the display copy: the hit shows one bar after the arrival chord",
+      "carries": "ScoreExchange"
+    },
+    {
+      "from": "MusicSeat",
+      "to": "MusicSeat",
+      "label": "one bar added before the guitar cadence in the ABC, r03 rendered",
+      "carries": "Render"
+    },
+    {
+      "from": "MusicSeat",
+      "to": "MusicSeat",
+      "label": "r03-presentations.cues.json drafted with the same section names (the cue sheet starts in Drafted)",
+      "carries": "CueSheet"
+    },
+    {
+      "from": "MusicSeat",
+      "to": "MusicSeat",
+      "label": "each bar's onset read from the r03 MIDI",
+      "object": "cues",
+      "event": "OnsetsMeasured",
+      "state": "Measured",
+      "carries": "BarOnset"
+    },
+    {
+      "from": "MusicSeat",
+      "to": "MusicSeat",
+      "label": "first attack of each section within 3 ms",
+      "object": "cues",
+      "event": "OnsetsChecked",
+      "state": "Checked"
+    },
+    {
+      "from": "MusicSeat",
+      "to": "FilmSeat",
+      "label": "r03 render and its cue sheet, with their sha256",
+      "carries": "CueSheet"
+    },
+    {
+      "from": "FilmSeat",
+      "to": "Kdenlive",
+      "label": "presentations-r7.kdenlive: r03 on A2, one guide per cue, cue sheet named in the notes",
+      "object": "cues",
+      "event": "Placed",
+      "state": "Placed",
+      "carries": "Placement"
+    },
+    {
+      "from": "FilmSeat",
+      "to": "FilmSeat",
+      "label": "verify: each guide within a frame of its cue, A2 digest equal to the cue sheet's"
+    },
+    {
+      "from": "FilmSeat",
+      "to": "Jerry",
+      "label": "r7 opened on Jerry's screen after the check passed"
+    }
+  ],
+  "fragments": []
+}

@@ -1,0 +1,410 @@
+{
+  "settings": {
+    "namespace": "miadi.kit",
+    "name": "ScoreToPicture",
+    "description": "The entities of the MusicXML layer of the Episode 120 film editor: a render timed by its MIDI, a cue sheet both seats read, MusicXML exchanges and hit points, placements on Kdenlive projects. Spec: SPEC.md."
+  },
+  "entities": [
+    {
+      "name": "Piece",
+      "description": "One work of music, by its composition slug",
+      "attributes": [
+        {
+          "name": "slug",
+          "type": "string",
+          "key": "pk",
+          "description": "berceuse-pour-jericho, presentations"
+        }
+      ]
+    },
+    {
+      "name": "ScoreSource",
+      "description": "The ABC copy of one version, the only source of the sound (I1)",
+      "attributes": [
+        {
+          "name": "path",
+          "type": "string",
+          "key": "pk"
+        },
+        {
+          "name": "piece",
+          "type": "string",
+          "references": "Piece.slug"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "description": "rNN"
+        },
+        {
+          "name": "sha256",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Render",
+      "description": "One version's MIDI, WAV and MP3. Its MIDI is the time truth (I2)",
+      "attributes": [
+        {
+          "name": "mp3_sha256",
+          "type": "string",
+          "key": "pk"
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "references": "ScoreSource.path"
+        },
+        {
+          "name": "midi",
+          "type": "string"
+        },
+        {
+          "name": "midi_sha256",
+          "type": "string"
+        },
+        {
+          "name": "notes_end_s",
+          "type": "decimal",
+          "description": "the last note, not the MIDI track length"
+        }
+      ]
+    },
+    {
+      "name": "BarOnset",
+      "description": "The second at which one bar starts in one render, read from its MIDI",
+      "attributes": [
+        {
+          "name": "render",
+          "type": "string",
+          "key": "pk",
+          "references": "Render.mp3_sha256"
+        },
+        {
+          "name": "bar",
+          "type": "integer",
+          "key": "pk"
+        },
+        {
+          "name": "s",
+          "type": "decimal"
+        }
+      ]
+    },
+    {
+      "name": "Section",
+      "description": "A named range of bars: rehearsal mark, cue sheet section, guide comment (I4)",
+      "attributes": [
+        {
+          "name": "piece",
+          "type": "string",
+          "key": "pk",
+          "references": "Piece.slug"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "key": "pk"
+        },
+        {
+          "name": "first_bar",
+          "type": "integer"
+        },
+        {
+          "name": "last_bar",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "CueSheet",
+      "description": "The file both seats read: rNN-<name>.cues.json, schema miadi.cue-sheet.v1. Belongs to one render (I3)",
+      "attributes": [
+        {
+          "name": "path",
+          "type": "string",
+          "key": "pk"
+        },
+        {
+          "name": "render",
+          "type": "string",
+          "references": "Render.mp3_sha256"
+        },
+        {
+          "name": "bars",
+          "type": "integer"
+        },
+        {
+          "name": "bar_s",
+          "type": "decimal",
+          "description": "only while the tempo is constant"
+        },
+        {
+          "name": "made_by",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ScoreCue",
+      "description": "One section's cue, the ScoreCue of Episode 120's film-production drawing",
+      "attributes": [
+        {
+          "name": "cue_id",
+          "type": "string",
+          "key": "pk",
+          "description": "1M2, as in film scoring (H1)"
+        },
+        {
+          "name": "cue_sheet",
+          "type": "string",
+          "references": "CueSheet.path"
+        },
+        {
+          "name": "section",
+          "type": "string",
+          "description": "Section.name"
+        },
+        {
+          "name": "start_s",
+          "type": "decimal"
+        },
+        {
+          "name": "end_s",
+          "type": "decimal"
+        },
+        {
+          "name": "picture_at_s",
+          "type": "decimal"
+        },
+        {
+          "name": "voice_at_s",
+          "type": "decimal"
+        },
+        {
+          "name": "prepare_from_s",
+          "type": "decimal"
+        }
+      ]
+    },
+    {
+      "name": "ScoreExchange",
+      "description": "A MusicXML file of the piece: a person's export after a hand edit, read and never written over; or a display copy written for them (I5)",
+      "attributes": [
+        {
+          "name": "path",
+          "type": "string",
+          "key": "pk"
+        },
+        {
+          "name": "piece",
+          "type": "string",
+          "references": "Piece.slug"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "description": "export or display"
+        },
+        {
+          "name": "from_version",
+          "type": "string",
+          "description": "rNN it was made against"
+        }
+      ]
+    },
+    {
+      "name": "HitPoint",
+      "description": "A picture time the music meets: a scene cut, a black or a guide, carried to a bar and beat",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "string",
+          "key": "pk"
+        },
+        {
+          "name": "project",
+          "type": "string",
+          "references": "EditProject.path"
+        },
+        {
+          "name": "frame",
+          "type": "integer"
+        },
+        {
+          "name": "s",
+          "type": "decimal"
+        },
+        {
+          "name": "bar",
+          "type": "integer"
+        },
+        {
+          "name": "beat",
+          "type": "decimal"
+        },
+        {
+          "name": "label",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "EditProject",
+      "description": "A Kdenlive project of the film room",
+      "attributes": [
+        {
+          "name": "path",
+          "type": "string",
+          "key": "pk"
+        },
+        {
+          "name": "fps",
+          "type": "decimal"
+        }
+      ]
+    },
+    {
+      "name": "Placement",
+      "description": "One cue sheet placed on one project: the render on A2, guides per cue, the cue sheet named in the project notes",
+      "attributes": [
+        {
+          "name": "project",
+          "type": "string",
+          "key": "pk",
+          "references": "EditProject.path"
+        },
+        {
+          "name": "cue_sheet",
+          "type": "string",
+          "references": "CueSheet.path"
+        },
+        {
+          "name": "verified",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "Guide",
+      "description": "A Kdenlive guide written from a cue, or read back as a hit point",
+      "attributes": [
+        {
+          "name": "project",
+          "type": "string",
+          "key": "pk",
+          "references": "EditProject.path"
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "key": "pk"
+        },
+        {
+          "name": "comment",
+          "type": "string",
+          "description": "starts with the section name"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Piece",
+      "to": "ScoreSource",
+      "cardinality": "1:N",
+      "label": "is written as"
+    },
+    {
+      "from": "ScoreSource",
+      "to": "Render",
+      "cardinality": "1:N",
+      "label": "is rendered as"
+    },
+    {
+      "from": "Render",
+      "to": "BarOnset",
+      "cardinality": "1:N",
+      "label": "is timed by"
+    },
+    {
+      "from": "Render",
+      "to": "CueSheet",
+      "cardinality": "1:1",
+      "label": "is described by"
+    },
+    {
+      "from": "CueSheet",
+      "to": "ScoreCue",
+      "cardinality": "1:N",
+      "label": "lists"
+    },
+    {
+      "from": "Piece",
+      "to": "Section",
+      "cardinality": "1:N",
+      "label": "is divided into"
+    },
+    {
+      "from": "Section",
+      "to": "ScoreCue",
+      "cardinality": "1:N",
+      "label": "is cued as"
+    },
+    {
+      "from": "Piece",
+      "to": "ScoreExchange",
+      "cardinality": "1:N",
+      "label": "is exchanged as"
+    },
+    {
+      "from": "ScoreExchange",
+      "to": "ScoreSource",
+      "cardinality": "N:1",
+      "label": "is carried into"
+    },
+    {
+      "from": "EditProject",
+      "to": "HitPoint",
+      "cardinality": "1:N",
+      "label": "sets"
+    },
+    {
+      "from": "HitPoint",
+      "to": "ScoreExchange",
+      "cardinality": "N:1",
+      "label": "is shown in"
+    },
+    {
+      "from": "BarOnset",
+      "to": "HitPoint",
+      "cardinality": "1:N",
+      "label": "locates"
+    },
+    {
+      "from": "CueSheet",
+      "to": "Placement",
+      "cardinality": "1:N",
+      "label": "is placed as"
+    },
+    {
+      "from": "EditProject",
+      "to": "Placement",
+      "cardinality": "1:N",
+      "label": "receives music by"
+    },
+    {
+      "from": "Placement",
+      "to": "Guide",
+      "cardinality": "1:N",
+      "label": "writes"
+    },
+    {
+      "from": "ScoreCue",
+      "to": "Guide",
+      "cardinality": "1:N",
+      "label": "is marked by"
+    }
+  ]
+}

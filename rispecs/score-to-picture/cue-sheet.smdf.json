@@ -1,0 +1,130 @@
+{
+  "settings": {
+    "namespace": "miadi.kit",
+    "name": "CueSheetLifecycle",
+    "asynchronous": true,
+    "objects": [
+      {
+        "instance": "cues",
+        "class": "CueSheet"
+      }
+    ],
+    "notes": [
+      "One cue sheet from the music seat's draft to its rest. A new render of the piece makes it stale from any live state (I3)."
+    ]
+  },
+  "events": [
+    {
+      "name": "MusicSeat",
+      "feeder": "the music seat's tools (jamai-render, the cue sheet writer)",
+      "events": [
+        {
+          "id": "OnsetsMeasured"
+        },
+        {
+          "id": "OnsetsChecked"
+        },
+        {
+          "id": "OnsetsOff"
+        },
+        {
+          "id": "RenderReplaced"
+        }
+      ]
+    },
+    {
+      "name": "FilmSeat",
+      "feeder": "miadi-film place and verify",
+      "events": [
+        {
+          "id": "Placed"
+        }
+      ]
+    },
+    {
+      "name": "Keeper",
+      "feeder": "whoever keeps the film room",
+      "events": [
+        {
+          "id": "Kept"
+        }
+      ]
+    }
+  ],
+  "state": {
+    "name": "Root",
+    "states": [
+      {
+        "name": "Live",
+        "description": "the cue sheet of the newest render of its piece",
+        "transitions": [
+          {
+            "event": "RenderReplaced",
+            "nextState": "Stale"
+          }
+        ],
+        "states": [
+          {
+            "name": "Drafted",
+            "description": "sections and bars written by the generator, or read from MusicXML rehearsal marks",
+            "transitions": [
+              {
+                "event": "OnsetsMeasured",
+                "nextState": "Measured"
+              }
+            ]
+          },
+          {
+            "name": "Measured",
+            "description": "each bar's onset read from the render's MIDI, notes_end_s from the last note",
+            "transitions": [
+              {
+                "event": "OnsetsChecked",
+                "nextState": "Checked"
+              },
+              {
+                "event": "OnsetsOff",
+                "nextState": "Drafted"
+              }
+            ]
+          },
+          {
+            "name": "Checked",
+            "description": "the first attack of each section within 3 ms of its cue",
+            "transitions": [
+              {
+                "event": "Placed",
+                "nextState": "Placed"
+              }
+            ]
+          },
+          {
+            "name": "Placed",
+            "description": "at least one project uses it, each guide within a frame of its cue",
+            "transitions": [
+              {
+                "event": "Placed",
+                "nextState": "Placed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Stale",
+        "description": "a newer render of the piece exists; projects placed from it name it in their notes",
+        "transitions": [
+          {
+            "event": "Kept",
+            "nextState": "Archived"
+          }
+        ]
+      },
+      {
+        "name": "Archived",
+        "kind": "final",
+        "description": "kept beside its render, read only"
+      }
+    ]
+  }
+}
